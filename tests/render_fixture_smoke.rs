@@ -35,6 +35,32 @@ fn accessibility_fixture_decodes_against_core() {
     assert_eq!(fixture.surface_id.as_str(), "a11y_node_probe");
 }
 
+/// A test that skips when its tool is missing reports success without
+/// running. On CI that is a gate that passes by not running
+/// (vauchi/private#203): there the tool is required.
+// @internal
+#[test]
+fn a_missing_tool_fails_on_ci_and_skips_only_on_a_developer_machine() {
+    let missing = "a-tool-no-machine-has";
+
+    let decisions = [
+        common::tool_or_skip("sh", true),
+        common::tool_or_skip("sh", false),
+        common::tool_or_skip(missing, false),
+        common::tool_or_skip(missing, true),
+    ];
+
+    assert_eq!(
+        decisions,
+        [
+            Ok(true),
+            Ok(true),
+            Ok(false),
+            Err(format!("{missing} is required on CI and was not found"))
+        ]
+    );
+}
+
 // @internal
 #[test]
 fn render_fixture_writes_valid_png() {
