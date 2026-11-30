@@ -7,9 +7,9 @@
 //! (`_private/docs/problems/2026-06-12-device-screenshot-catalog/`).
 //!
 //! Headless: runs the binary under Xvfb with the GDK x11 backend, mirroring
-//! the existing AT-SPI snapshot tests. Skips (rather than fails) when no
-//! display path is available, so a developer without Xvfb still gets a green
-//! suite; CI provides Xvfb.
+//! the existing AT-SPI snapshot tests. Without Xvfb it skips on a
+//! developer's machine and fails on CI, where a skip would read as a pass
+//! (vauchi/private#203).
 
 mod common;
 
@@ -18,14 +18,6 @@ use vauchi_contract::{
     AccessibilitySpec, PresentationNode, PresentationTextStyle, PresentationTokens, SurfaceId,
     SurfaceLayout, SurfaceSpec,
 };
-
-fn have(cmd: &str) -> bool {
-    Command::new("sh")
-        .args(["-c", &format!("command -v {cmd}")])
-        .output()
-        .map(|o| o.status.success())
-        .unwrap_or(false)
-}
 
 // @internal — the native accessibility probe must decode with the current Core schema.
 #[test]
@@ -68,9 +60,13 @@ fn render_fixture_writes_valid_png() {
     let width = 900;
     let height = 1400;
 
-    if !have("xvfb-run") {
-        eprintln!("skip: xvfb-run not available — cannot render headlessly");
-        return;
+    match common::tool_or_skip("xvfb-run", std::env::var_os("CI").is_some()) {
+        Ok(true) => {}
+        Ok(false) => {
+            eprintln!("skip: xvfb-run not available — cannot render headlessly");
+            return;
+        }
+        Err(missing) => panic!("{missing}"),
     }
 
     let output_dir = tempfile::tempdir().expect("create isolated render output directory");
