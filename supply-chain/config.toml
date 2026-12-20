@@ -381,7 +381,7 @@ version = "1.0.228"
 criteria = "safe-to-deploy"
 
 [[exemptions.serde_json]]
-version = "1.0.149"
+version = "1.0.157"
 criteria = "safe-to-deploy"
 
 [[exemptions.serde_spanned]]
@@ -491,10 +491,6 @@ criteria = "safe-to-deploy"
 [[exemptions.windows-sys]]
 version = "0.59.0"
 criteria = "safe-to-deploy"
-
-[[exemptions.windows-sys]]
-version = "0.61.2"
-criteria = "safe-to-run"
 
 [[exemptions.windows-targets]]
 version = "0.52.6"
