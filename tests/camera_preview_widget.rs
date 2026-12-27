@@ -41,6 +41,7 @@ fn qr_capture_renders_a_preview_and_preserves_manual_input_events() {
     if std::env::var_os("VAUCHI_CAMERA_WIDGET_TEST_CHILD").is_none() {
         let output = std::process::Command::new("xvfb-run")
             .arg("-a")
+            // nosemgrep: rust.lang.security.current-exe.current-exe — widget test re-execs itself under xvfb-run
             .arg(std::env::current_exe().unwrap())
             .args([
                 "--exact",

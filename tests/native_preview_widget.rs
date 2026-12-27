@@ -46,6 +46,7 @@ fn native_camera_resource_replacement_and_retirement_reach_the_widget() {
     if std::env::var_os("VAUCHI_NATIVE_WIDGET_CHILD").is_none() {
         let output = std::process::Command::new("xvfb-run")
             .arg("-a")
+            // nosemgrep: rust.lang.security.current-exe.current-exe — widget test re-execs itself under xvfb-run
             .arg(std::env::current_exe().unwrap())
             .args([
                 "--exact",
