@@ -67,6 +67,7 @@ unknown-registry = "deny"
 unknown-git = "deny"
 allow-registry = ["https://github.com/rust-lang/crates.io-index"]
 allow-git = [
+    "https://github.com/1Password/cpace.git",
     "https://gitlab.com/vauchi/cli-display.git",
     "https://gitlab.com/vauchi/contract.git",
     "https://gitlab.com/vauchi/core.git",
